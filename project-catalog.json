@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-01",
+  "as_of": "2026-12-09",
   "items": [
     {
       "id": "financial-data-engineering",
@@ -56,6 +56,23 @@
       "status": "published-note",
       "path": "cases/products-portfolio.md",
       "data": "new illustrative examples; original sources excluded"
+    },
+    {
+      "id": "governed-alpha-factory",
+      "title": "Governed Alpha Factory",
+      "kind": "runnable-study",
+      "status": "published-validated",
+      "repository": "https://github.com/Mingju-Zhang-CBS/governed-alpha-factory",
+      "data": "licensed CRSP/Compustat/IBES via WRDS (portfolio-level aggregates public, rows private); public Ken French factors; synthetic CI fixture",
+      "result": "reports/REPORT.md",
+      "capabilities": [
+        "point-in-time equity data",
+        "multiple-testing inference",
+        "factor evaluation",
+        "portfolio construction",
+        "pre-registered holdout"
+      ],
+      "limitation": "Monthly, fixed 10 bp costs, literature factors only; 48-month holdout cannot rank admission rules; primary hypothesis not supported"
     },
     {
       "id": "agentic-quant-research",
@@ -193,7 +210,13 @@
       "title": "Financial Text Validation",
       "repository": "https://github.com/Mingju-Zhang-CBS/financial-text-validation",
       "data": "public-real: Board policy text and first-published archived H.10 EUR/USD quotes",
-      "extensions": [{"id": "company-news", "status": "aggregate-negative-result-published; no-established-net-increment; retrospective-conditional-settlement", "path": "https://github.com/Mingju-Zhang-CBS/financial-text-validation/blob/main/docs/company-news/README.md"}]
+      "extensions": [
+        {
+          "id": "company-news",
+          "status": "aggregate-negative-result-published; no-established-net-increment; retrospective-conditional-settlement",
+          "path": "https://github.com/Mingju-Zhang-CBS/financial-text-validation/blob/main/docs/company-news/README.md"
+        }
+      ]
     },
     {
       "id": "defined-outcome-research",
@@ -227,7 +250,8 @@
     "market-making-lab",
     "financial-text-validation",
     "systematic-strategy-lab",
-    "macro-rates-research"
+    "macro-rates-research",
+    "governed-alpha-factory"
   ],
   "supporting_studies": [
     "defined-outcome-research",

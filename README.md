@@ -5,9 +5,9 @@
 **Mingju Zhang · Columbia Business School MSFE ’27**  
 [Profile](https://github.com/Mingju-Zhang-CBS) · [LinkedIn](https://www.linkedin.com/in/mingju-zhang-611b00223/)
 
-I build testable research systems that connect financial evidence, models and decisions. Eight connected studies explore financial mechanisms, data, valuation, execution and risk. Each provides code, methods, tests, recorded results and limitations; evidence is classified per experiment.
+I build testable research systems that connect financial evidence, models and decisions. Nine connected studies explore financial mechanisms, data, valuation, execution and risk. Each provides code, methods, tests, recorded results and limitations; evidence is classified per experiment.
 
-## Three flagship questions
+## Four flagship questions
 
 **01 / [Financial ML Validation](https://github.com/Mingju-Zhang-CBS/financial-ml-validation)**  
 When does a model deserve to be trusted? Purged comparison, historical stock selection and training-only regularization. Public Treasury observations; licensed equity workflow and a separate synthetic fixture.  
@@ -20,6 +20,10 @@ What separates a correct formula from a useful valuation? Numerical checks, Gree
 **03 / [Market Making Lab](https://github.com/Mingju-Zhang-CBS/market-making-lab)**  
 Who still trades when the quote becomes wider? Conditional value, price-sensitive fills, inventory and adverse selection. Predetermined simulated scenarios, shared paths and explicit cash accounting.  
 [Demand experiment](https://github.com/Mingju-Zhang-CBS/market-making-lab/blob/main/reports/demand/REPORT.md)
+
+**04 / [Governed Alpha Factory](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory)**  
+Which of many cheaply testable equity signals deserve belief? Thirteen literature factors on a point-in-time CRSP / Compustat / I/B/E/S panel, every trial recorded, significance judged against the trial count, and a pre-registered holdout opened once. Licensed real data; portfolio-level aggregates public.  
+[Results](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/REPORT.md) · [Methods](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/METHODS.md)
 
 **Research chain:** financial mechanisms → data → valuation & signals → execution → risk & evidence.
 
@@ -52,6 +56,7 @@ separate real ETF work remains private.
 - [Financial Text Validation](projects/financial-text-validation.md) — public FOMC/FX incremental text value unproven; [company-news strategy ablation](https://github.com/Mingju-Zhang-CBS/financial-text-validation/blob/main/docs/company-news/STRATEGY_COMPARISON.md) establishes no positive net increment and retains all costed losses and delay reversals.
 - [Systematic Strategy Lab](projects/systematic-strategy-lab.md) — public fund-NAV allocations, commodity funding and a separate intraday execution study; evidence classified per experiment.
 - [Macro Rates Research](projects/macro-rates-research.md) — actual public curves and model risk attribution; synthetic policy demo; licensed histories private.
+- [Governed Alpha Factory](projects/governed-alpha-factory.md) — 13 literature equity factors on licensed CRSP/Compustat/I/B/E/S; multiple-testing admission, pre-registered holdout, negative primary result retained.
 - [Agentic Quant Research](projects/agentic-quant-research.md) — synthetic offline JSON controller; no live LLM or Qlib integration claimed.
 - [Defined-Outcome Research](projects/defined-outcome-research.md) — issuer facts and model scenarios; payoff, interim value and observed quote distinguished.
 
