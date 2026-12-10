@@ -22,6 +22,8 @@ Research (2000–2015): 13 trials, 4 single-test passes, 1 survivor of every cor
 
 **Measured transaction costs.** Stock-level effective spreads from WRDS Intraday Indicators replace the flat 10 bp. Slow factors barely move, short-term reversal loses most of its net return, and gross profitability's admission becomes cost-sensitive at the margin. This work exposed a double-count of flat costs in the first release. The [erratum](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/costs/REPORT_COSTS.md) restates every headline number, and no conclusion reverses.
 
+**Machine-learning combination.** Walk-forward ridge and LightGBM models combine all 17 signals at the stock level, net of measured costs. LightGBM is the most accurate model and is selected on validation, yet every combination loses money in 2016–2020 while the single-factor governed portfolio earns IR 0.99. The reused 2021–2024 window favours GBM (IR 1.05 vs 0.43). The two windows disagree, and the report says so. [ML report](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/ml/REPORT_ML.md)
+
 ## What to inspect
 
 Start with the report, then the pre-registration and the tagged commit history. The look-ahead corruption test is in tests/. Licensed WRDS rows are not published; the reported statistics are portfolio-level aggregates. Fama-French benchmarks come from the public Ken French library.
