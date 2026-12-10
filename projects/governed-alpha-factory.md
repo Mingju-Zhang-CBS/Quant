@@ -24,6 +24,8 @@ Research (2000–2015): 13 trials, 4 single-test passes, 1 survivor of every cor
 
 **Machine-learning combination.** Walk-forward ridge and LightGBM models combine all 17 signals at the stock level, net of measured costs. LightGBM is the most accurate model and is selected on validation, yet every combination loses money in 2016–2020 while the single-factor governed portfolio earns IR 0.99. The reused 2021–2024 window favours GBM (IR 1.05 vs 0.43). The two windows disagree, and the report says so. [ML report](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/ml/REPORT_ML.md)
 
+**One-shot 2025 test.** Every selection, weight and model was frozen and git-tagged before any 2025 data was downloaded. 2025 CRSP comes from the new CIZ format, validated row by row against the 2024 overlap. Every frozen portfolio lost money as the profitability premium reversed (RMW −13%). The equity portfolios fell 16–19% net and the ML combinations 4–6%. The governed portfolio lost less than naive and kitchen sink; GBM lost less than governed and beat the equal-weight composite for the third window in a row. With 12 months nothing is significant, as was stated in advance. [2025 report](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/fresh2025/REPORT_FRESH2025.md)
+
 ## What to inspect
 
 Start with the report, then the pre-registration and the tagged commit history. The look-ahead corruption test is in tests/. Licensed WRDS rows are not published; the reported statistics are portfolio-level aggregates. Fama-French benchmarks come from the public Ken French library.

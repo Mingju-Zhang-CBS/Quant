@@ -22,7 +22,7 @@ Who still trades when the quote becomes wider? Conditional value, price-sensitiv
 [Demand experiment](https://github.com/Mingju-Zhang-CBS/market-making-lab/blob/main/reports/demand/REPORT.md)
 
 **04 / [Governed Alpha Factory](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory)**  
-Which of many cheaply testable equity signals deserve belief? Thirteen literature factors on a point-in-time CRSP / Compustat / I/B/E/S panel, every trial recorded, significance judged against the trial count, and a pre-registered holdout opened once. Licensed real data; portfolio-level aggregates public.  
+Which of many cheaply testable equity signals deserve belief? Thirteen literature factors on a point-in-time CRSP / Compustat / I/B/E/S panel, every trial recorded, significance judged against the trial count, a pre-registered holdout opened once, and a second frozen test on unseen 2025 data. Licensed real data; portfolio-level aggregates public.  
 [Results](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/REPORT.md) · [Methods](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/METHODS.md)
 
 **Research chain:** financial mechanisms → data → valuation & signals → execution → risk & evidence.
