@@ -16,6 +16,10 @@ Point-in-time data engineering · multiple-testing inference · factor spanning 
 
 Research (2000–2015): 13 trials, 2 single-test passes, 1 survivor of every correction (gross profitability, t = 3.58, FF5+UMD alpha t = 4.15). Validation (2016–2020): the governed set leads (IR 1.01 vs 0.62 and 0.29), and the rejected asset-growth factor reverses sign. Holdout (2021–2024, 48 months): governed 0.44, naive 0.69, kitchen sink 0.66. **The pre-registered primary hypothesis is not supported**; the paired differences have |t| < 0.7, and the holdout lacks the power to rank the rules.
 
+## Extension: option-implied signals
+
+Four published OptionMetrics signals were [pre-registered](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/PREREGISTRATION_OPTIONS.md) and judged jointly with the equity factors (N = 17). The call-put implied-volatility spread has strong gross information (research gross t = 9.25), but 123% monthly turnover and fast decay leave no net value. It fails the pre-specified timing check and lowers the governed portfolio's out-of-sample IR. [Options report](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/options/REPORT_OPTIONS.md)
+
 ## What to inspect
 
 Start with the report, then the pre-registration and the tagged commit history. The look-ahead corruption test is in tests/. Licensed WRDS rows are not published; the reported statistics are portfolio-level aggregates. Fama-French benchmarks come from the public Ken French library.
