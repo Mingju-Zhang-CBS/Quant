@@ -14,11 +14,13 @@ Point-in-time data engineering · multiple-testing inference · factor spanning 
 
 ## Read the evidence
 
-Research (2000–2015): 13 trials, 2 single-test passes, 1 survivor of every correction (gross profitability, t = 3.58, FF5+UMD alpha t = 4.15). Validation (2016–2020): the governed set leads (IR 1.01 vs 0.62 and 0.29), and the rejected asset-growth factor reverses sign. Holdout (2021–2024, 48 months): governed 0.44, naive 0.69, kitchen sink 0.66. **The pre-registered primary hypothesis is not supported**; the paired differences have |t| < 0.7, and the holdout lacks the power to rank the rules.
+Research (2000–2015): 13 trials, 4 single-test passes, 1 survivor of every correction (gross profitability, t = 3.73, FF5+UMD alpha t = 4.45). Validation (2016–2020): the governed set leads (IR 1.04 vs 0.68 and 0.45), and the rejected asset-growth factor turns negative. Holdout (2021–2024, 48 months): governed 0.48, naive 0.75, kitchen sink 0.80. **The pre-registered primary hypothesis is not supported**; the paired differences have |t| < 0.8, and the holdout lacks the power to rank the rules. Numbers use corrected costs.
 
-## Extension: option-implied signals
+## Extensions
 
-Four published OptionMetrics signals were [pre-registered](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/PREREGISTRATION_OPTIONS.md) and judged jointly with the equity factors (N = 17). The call-put implied-volatility spread has strong gross information (research gross t = 9.25), but 123% monthly turnover and fast decay leave no net value. It fails the pre-specified timing check and lowers the governed portfolio's out-of-sample IR. [Options report](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/options/REPORT_OPTIONS.md)
+**Option-implied signals.** Four published OptionMetrics signals were [pre-registered](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/PREREGISTRATION_OPTIONS.md) and judged jointly with the equity factors (N = 17). The call-put IV spread (net t = 6.60) and IV skew (t = 4.23) pass every correction. Both fail the pre-specified one-month-lag timing check and are unstable out of sample. [Options report](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/options/REPORT_OPTIONS.md)
+
+**Measured transaction costs.** Stock-level effective spreads from WRDS Intraday Indicators replace the flat 10 bp. Slow factors barely move, short-term reversal loses most of its net return, and gross profitability's admission becomes cost-sensitive at the margin. This work exposed a double-count of flat costs in the first release. The [erratum](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/costs/REPORT_COSTS.md) restates every headline number, and no conclusion reverses.
 
 ## What to inspect
 
