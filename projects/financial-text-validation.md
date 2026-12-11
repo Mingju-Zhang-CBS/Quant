@@ -1,6 +1,4 @@
-# Financial Text Validation | Real public-data research
-
-**Company-news extension:** [The frozen B0/B1/B2 comparison](https://github.com/Mingju-Zhang-CBS/financial-text-validation/blob/main/docs/company-news/STRATEGY_COMPARISON.md) does not establish positive incremental predictive or net trading value. Costed reference cumulative returns are −55.13% / −55.47% / −56.21%; all paired intervals include zero. All configurations, delay-ordering reversals and conditional settlement limits are retained. [Independent source and invented-input tests](https://github.com/Mingju-Zhang-CBS/financial-text-validation/tree/main/research/company_news) accompany the researcher-authored aggregate report; underlying records remain private.
+# Financial Text Validation
 
 **Question:** Does FOMC statement text improve subsequent EUR/USD direction forecasts beyond publication-aware price history?
 
@@ -18,3 +16,9 @@ The primary comparison is log-loss reduction, validation-selected price minus fu
 - Evidence: source/data hashes, eleven development fits, frozen selection, keyed probabilities, bootstrap contrasts, calibration, all years and predetermined stresses.
 
 The task differs from the earlier XForecast candidate design: different population, reference quotes and target definition. It is a standalone official-source study, not an official-score reproduction. Existing academic text work remains separately attributed; no original course/group/employer code or data was migrated. Development was AI-assisted.
+
+## Company-news follow-up
+
+The [B0/B1/B2 study](https://github.com/Mingju-Zhang-CBS/financial-text-validation/blob/main/docs/company-news/STRATEGY_COMPARISON.md) adds structured text features to fixed historical forecasts. It was designed after the original B2 outcomes had been inspected. The paired incremental estimates are inconclusive under the reference ledger. [Public synthetic checks](https://github.com/Mingju-Zhang-CBS/financial-text-validation/tree/main/research/company_news)
+
+[Research directory](../README.md)

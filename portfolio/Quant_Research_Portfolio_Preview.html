@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research on equity signals, derivatives, and rates, with methods, results, and code.">
+  <meta name="color-scheme" content="light dark">
+  <title>Mingju Zhang | Quantitative Research</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f7f1;
+  --ink: #182b27;
+  --muted: #455952;
+  --accent: #0a604b;
+  --on-accent: #fffdf6;
+  --line: #c6d5cc;
+  --proof: #e8f0e8;
+  --track: #cfdfd2;
+  --series: #6b877a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141e19;
+    --ink: #e8f0e9;
+    --muted: #abc0b3;
+    --accent: #8cd9b8;
+    --on-accent: #11271e;
+    --line: #3e5248;
+    --proof: #20312a;
+    --track: #344940;
+    --series: #8aa498;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--accent); text-underline-offset: 0.19em; }
+a:hover { text-decoration-thickness: 0.12em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+:target { scroll-margin-top: 1rem; }
+
+.shell { width: min(100%, 70rem); margin-inline: auto; padding-inline: clamp(1.125rem, 4vw, 2.25rem); }
+.site-header { border-block-end: 1px solid var(--line); }
+.site-footer { border-block-start: 1px solid var(--line); margin-block-start: 1rem; }
+.header-row, .footer-row, .text-links, .actions, .section-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+}
+.header-row, .footer-row, .section-heading { justify-content: space-between; }
+.header-row { min-height: 4rem; align-items: center; padding-block: 0.55rem; }
+.footer-row { color: var(--muted); padding-block: 0.95rem; font-size: 0.875rem; }
+.header-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.875rem; }
+.header-links a { color: var(--muted); }
+.signature { color: var(--ink); font-weight: 700; text-decoration: none; }
+.signature:hover { text-decoration: underline; }
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 1;
+  padding: 0.55rem 0.9rem;
+  background: var(--paper);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, .case-title-style {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.15rem, 4.5vw, 3.42rem); }
+h2 { font-size: clamp(1.54rem, 3vw, 2.1rem); }
+h3, h4 { font-size: 1rem; line-height: 1.3; }
+
+.hero {
+  display: grid;
+  gap: clamp(1.4rem, 4vw, 2.9rem);
+  padding-block: clamp(1.8rem, 5vw, 3.6rem) 2rem;
+  align-items: center;
+}
+.intro { min-width: 0; }
+.education, .eyebrow { font-size: 0.8125rem; color: var(--muted); }
+.education { margin-block-end: 0.95rem; }
+.education span { display: block; }
+.eyebrow { margin-block-end: 0.38rem; font-weight: 650; }
+.intro-copy { max-width: 40ch; margin-block-start: 0.95rem; color: var(--muted); }
+.actions { margin-block-start: 1.3rem; font-size: 0.9rem; }
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  min-height: 2.75rem;
+  padding: 0.48rem 0.85rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 650;
+}
+.primary-link:hover { text-decoration: underline; }
+
+.feature {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.4vw, 1.5rem);
+  background: var(--proof);
+  border-block-start: 3px solid var(--accent);
+}
+.feature h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.feature-finding { margin-block-start: 0.75rem; font-weight: 700; }
+.feature-copy { margin-block-start: 0.25rem; font-size: 0.875rem; color: var(--muted); }
+.feature-links { margin-block-start: 0.75rem; }
+.text-links { font-size: 0.875rem; }
+.prominent { font-weight: 700; }
+
+.result-table {
+  width: 100%;
+  margin-block-start: 0.9rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+.result-table caption { margin-block-end: 0.18rem; font-weight: 700; text-align: start; }
+.result-table .rule-col { width: 28%; }
+.result-table th, .result-table td {
+  padding: 0.32rem 0.2rem;
+  vertical-align: middle;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}
+.result-table th { overflow-wrap: anywhere; }
+.result-table th:first-child { padding-inline-start: 0; }
+.result-table thead { color: var(--muted); }
+.result-table thead span { display: block; font-size: 0.75rem; font-weight: 400; }
+.result-table tbody th { font-weight: 500; }
+.result-table .number { display: block; font-weight: 650; }
+.bar-track { background: var(--track); margin-block-end: 0.15rem; }
+.bar-track, .bar-mark { display: block; height: 0.38rem; }
+.bar-mark { background: var(--series); inline-size: var(--bar-width); }
+.governed .bar-mark { background: var(--accent); }
+.table-note { margin-block-start: 0.52rem; color: var(--muted); font-size: 0.75rem; }
+.fresh-table td:last-child, .fresh-table th:last-child { text-align: end; }
+
+.section { border-block-start: 1px solid var(--line); padding-block: 1.4rem; }
+.section-heading { margin-block-end: 0.7rem; }
+.section-heading a, .role-grid a, .method-grid a { font-size: 0.875rem; }
+.role-grid, .method-grid, .project-grid, .notes-grid, .stage-grid, .case-pair {
+  display: grid;
+  gap: 0.85rem 1.15rem;
+}
+.role-grid, .method-grid { margin-block-start: 0.75rem; }
+.role-grid, .stage-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr)); }
+.role-grid > div, .method-grid > div { border-inline-start: 2px solid var(--line); padding-inline-start: 0.68rem; }
+.role-grid a { display: block; width: fit-content; margin-block-start: 0.18rem; }
+.method-grid p { margin-block: 0.3rem 0.4rem; color: var(--muted); font-size: 0.88rem; }
+.project-grid { row-gap: 0.25rem; }
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  border-block-start: 1px solid var(--line);
+  padding-block: 0.7rem 0.9rem;
+}
+.project:target {
+  background: var(--proof);
+  box-shadow: inset 2px 0 var(--accent);
+  padding-inline: 0.58rem;
+}
+.project h3 { color: var(--ink); }
+.project .finding { color: var(--muted); margin-block: 0.36rem 0.55rem; font-size: 0.875rem; }
+.project-links { margin-block-start: auto; gap: 0.2rem 0.75rem; }
+.project-links a { font-weight: 620; }
+.project-links .repo-link { color: var(--muted); font-weight: 500; }
+.notes { margin-block-start: 0.75rem; border-block-start: 1px solid var(--line); padding-block-start: 0.75rem; }
+.notes summary { color: var(--accent); font-size: 0.9rem; font-weight: 650; cursor: pointer; }
+.notes-grid { list-style: none; margin-block: 0.75rem 0.1rem; padding-inline: 0; font-size: 0.875rem; row-gap: 0.38rem; }
+.about p { color: var(--muted); max-width: 72ch; margin-block-start: 0.57rem; }
+
+.case-study { padding-block-start: 1.85rem; }
+.about + .case-study { border-block-start: 2px solid var(--line); margin-block-start: 1rem; }
+.case-header { padding-block-end: 1.65rem; }
+.case-header h1, .case-header h2 { font-size: clamp(2rem, 4.8vw, 3.3rem); }
+.back-link { display: inline-block; margin-block-end: 1.15rem; font-size: 0.875rem; }
+.case-intro { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--muted); margin-block-start: 0.55rem; }
+.case-links { margin-block-start: 0.72rem; }
+.case-section { border-block-start: 1px solid var(--line); padding-block: 1.4rem; }
+.case-section h2, .case-section .case-title-style { font-size: clamp(1.45rem, 3vw, 1.9rem); }
+.case-section p { margin-block-start: 0.52rem; color: var(--muted); }
+.case-result { display: grid; align-items: start; gap: 1rem 1.8rem; }
+.case-result .result-table { margin-block-start: 0.18rem; }
+.reading-width { max-width: 74ch; }
+.case-pair { margin-block-start: 0.9rem; }
+.stage-grid { list-style: none; padding: 0; margin-block: 0.9rem 0; }
+.stage-grid li { border-block-start: 2px solid var(--line); padding-block-start: 0.55rem; }
+.stage-grid li span { display: block; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage-grid p, .case-pair p, .case-section .case-source { font-size: 0.88rem; }
+.case-pair p { margin-block-start: 0.25rem; }
+.case-reproduction pre {
+  margin-block: 0.8rem;
+  width: fit-content;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--proof);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+@media (min-width: 37.5rem) {
+  .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-grid, .notes-grid, .case-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 47.5rem) {
+  .hero { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); }
+  .case-result { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 56.25rem) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (pointer: coarse) {
+  .header-links a, .text-links a, .role-grid a, .method-grid a, .notes summary,
+  .notes-grid a, .back-link, .actions a, .section-heading a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+  .role-grid a { display: flex; }
+  .notes summary { display: list-item; padding-block: 0.65rem; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="signature" href="#content">Mingju Zhang</a>
+      <nav aria-label="Main navigation" class="header-links">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/Mingju-Zhang-CBS">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="intro-title">
+  <div class="intro">
+    <p class="education">Columbia Business School <span>MS in Financial Economics, May 2027</span></p>
+    <h1 id="intro-title">Quantitative research in equities, derivatives, and rates.</h1>
+    <p class="intro-copy">I design tests for financial models using time-aware data, explicit baselines, and documented research decisions.</p>
+    <div class="actions">
+      <a class="primary-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+      <a href="https://www.linkedin.com/in/mingju-zhang-611b00223/">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <article class="feature" aria-labelledby="feature-title">
+    <p class="eyebrow">Featured research</p>
+    <h2 id="feature-title">Governed Alpha Factory</h2>
+    <p class="feature-finding">The validation lead reversed in the frozen holdout.</p>
+    <p class="feature-copy">One of 13 published equity factors passed all four screens. The paired portfolio comparison remained inconclusive.</p>
+    <table class="result-table comparison"><caption>Annualized portfolio information ratio (IR)</caption><colgroup><col class="rule-col"><col><col></colgroup><thead><tr><th scope="col">Admission</th><th scope="col">Validation<span>2016–2020</span></th><th scope="col">Frozen holdout<span>2021–2024</span></th></tr></thead><tbody><tr class="governed"><th scope="row">Governed</th><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 94.5455%"></span></span><span class="number">1.04</span></td><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 43.6364%"></span></span><span class="number">0.48</span></td></tr><tr><th scope="row">Naive</th><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 61.8182%"></span></span><span class="number">0.68</span></td><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 68.1818%"></span></span><span class="number">0.75</span></td></tr><tr><th scope="row">Kitchen sink</th><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 40.9091%"></span></span><span class="number">0.45</span></td><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 72.7273%"></span></span><span class="number">0.80</span></td></tr></tbody></table><p class="table-note">Corrected flat cost · 10 bp half-spread per traded dollar. Bars share a zero baseline and scale.</p>
+    <div class="text-links feature-links">
+      <a class="prominent" href="#governed-alpha-factory">Read the case study <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory#read-the-recorded-result-first">Corrected results <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section" aria-labelledby="roles-title">
+  <h2 id="roles-title">Explore by role</h2>
+  <div class="role-grid">
+    <div><h3>Quant Research</h3><a href="#project-governed-alpha-factory">Governed Alpha Factory</a>
+<a href="#project-financial-ml-validation">Financial ML Validation</a></div>
+<div><h3>Quant Trading</h3><a href="#project-market-making-lab">Market Making Lab</a>
+<a href="#project-derivatives-pricing-lab">Derivatives Pricing Lab</a></div>
+<div><h3>FICC &amp; Rates</h3><a href="#project-macro-rates-research">Macro Rates Research</a>
+<a href="#project-financial-ml-validation">Financial ML Validation</a></div>
+<div><h3>Data &amp; AI Research</h3><a href="#project-agentic-quant-research">Agentic Quant Research</a>
+<a href="#project-financial-text-validation">Financial Text Validation</a></div>
+  </div>
+</section>
+
+<section id="research" class="section" aria-labelledby="research-title">
+  <h2 id="research-title">How I run a study</h2>
+  <div class="method-grid">
+    <div>
+      <h3>What was known at the time?</h3>
+      <p>Align observations, decisions, and outcomes with explicit availability rules.</p>
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/METHODS.md">Point-in-time rules <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h3>What is the right baseline?</h3>
+      <p>Use simple comparators or shared paths to isolate what a model adds.</p>
+      <a href="https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/reports/real/REPORT.md">Treasury baseline <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h3>What changed the decision?</h3>
+      <p>Freeze the selection and preserve results that challenge it.</p>
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/HOLDOUT.md">Holdout protocol <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="section-heading">
+    <h2 id="projects-title">Research projects</h2>
+    <a href="https://github.com/Mingju-Zhang-CBS/Quant">Full directory <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="project-grid">
+    <article id="project-governed-alpha-factory" class="project"><p class="eyebrow">Licensed data · public aggregates</p><h3>Governed Alpha Factory</h3><p class="finding">One of 13 factors passed all four screens. The governed portfolio led in validation and trailed both alternatives in holdout.</p><div class="text-links project-links"><a href="#governed-alpha-factory">Case study</a><a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory#read-the-recorded-result-first">Corrected results</a><a class="repo-link" aria-label="Code for Governed Alpha Factory" href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory">Code</a></div></article>
+<article id="project-financial-ml-validation" class="project"><p class="eyebrow">Public historical Treasury yields</p><h3>Financial ML Validation</h3><p class="finding">Frozen CatBoost had higher log loss than the training-frequency baseline on 1,479 historical confirmation decisions.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/reports/real/REPORT.md">Treasury results</a><a class="repo-link" aria-label="Code for Financial ML Validation" href="https://github.com/Mingju-Zhang-CBS/financial-ml-validation">Code</a></div></article>
+<article id="project-macro-rates-research" class="project"><p class="eyebrow">Public curves · model P&amp;L</p><h3>Macro Rates Research</h3><p class="finding">DV01 and prior-PCA hedges both left residual curve risk. Their worst modeled days were −$3,074 and −$2,095 per $1m gross.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/macro-rates-research/blob/main/reports/curve/REPORT.md">Curve risk report</a><a class="repo-link" aria-label="Code for Macro Rates Research" href="https://github.com/Mingju-Zhang-CBS/macro-rates-research">Code</a></div></article>
+<article id="project-market-making-lab" class="project"><p class="eyebrow">Synthetic order flow</p><h3>Market Making Lab</h3><p class="finding">In the fixed primary scenario, the wider quote policy captured more per fill and earned less overall as the fill rate fell.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/market-making-lab/blob/main/reports/demand/REPORT.md">Demand experiment</a><a class="repo-link" aria-label="Code for Market Making Lab" href="https://github.com/Mingju-Zhang-CBS/market-making-lab">Code</a></div></article>
+<article id="project-derivatives-pricing-lab" class="project"><p class="eyebrow">Numerical benchmark</p><h3>Derivatives Pricing Lab</h3><p class="finding">European option prices matched QuantLib across 1,296 cases. The maximum absolute difference was 4.3 × 10⁻¹⁴ grid price units.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/derivatives-pricing-lab/blob/main/reports/quantlib/REPORT.md">QuantLib comparison</a><a class="repo-link" aria-label="Code for Derivatives Pricing Lab" href="https://github.com/Mingju-Zhang-CBS/derivatives-pricing-lab">Code</a></div></article>
+<article id="project-financial-text-validation" class="project"><p class="eyebrow">Public statements and FX quotes</p><h3>Financial Text Validation</h3><p class="finding">The confidence interval for FOMC text’s incremental forecasting gain over prices included zero.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/financial-text-validation/blob/main/reports/demo/REPORT.md">FOMC and FX results</a><a class="repo-link" aria-label="Code for Financial Text Validation" href="https://github.com/Mingju-Zhang-CBS/financial-text-validation">Code</a></div></article>
+<article id="project-systematic-strategy-lab" class="project"><p class="eyebrow">Public historical fund NAVs · modeled allocations</p><h3>Systematic Strategy Lab</h3><p class="finding">The 2020–2025 momentum advantage remained inconclusive against a static control with the same risk budget.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/reports/real/REPORT.md">Allocation report</a><a class="repo-link" aria-label="Code for Systematic Strategy Lab" href="https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab">Code</a></div></article>
+<article id="project-agentic-quant-research" class="project"><p class="eyebrow">Offline synthetic workflow</p><h3>Agentic Quant Research</h3><p class="finding">An auditable workflow preserved a failed confirmation after screening, selection, and freeze.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/agentic-quant-research/blob/main/reports/demo/REPORT.md">Workflow and results</a><a class="repo-link" aria-label="Code for Agentic Quant Research" href="https://github.com/Mingju-Zhang-CBS/agentic-quant-research">Code</a></div></article>
+<article id="project-defined-outcome-research" class="project"><p class="eyebrow">Issuer terms · model scenarios</p><h3>Defined-Outcome Research</h3><p class="finding">In the worked case, entry timing and purchase cost changed the buyer’s modeled upside and downside.</p><div class="text-links project-links"><a href="https://github.com/Mingju-Zhang-CBS/defined-outcome-research/blob/main/reports/demo/REPORT.md">Entry-time scenarios</a><a class="repo-link" aria-label="Code for Defined-Outcome Research" href="https://github.com/Mingju-Zhang-CBS/defined-outcome-research">Code</a></div></article>
+  </div>
+  <details class="notes">
+    <summary>Methods notes (8)</summary>
+    <ul class="notes-grid">
+      <li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/financial-data-engineering.md">Point-in-Time Financial Data</a></li>
+<li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/equity-signal-research.md">Equity Signals and Model Validation</a></li>
+<li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/financial-text.md">Financial Text and Event-Time Research</a></li>
+<li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/housing-credit.md">Housing, Credit and Real-Estate Decisions</a></li>
+<li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/research-systems.md">AI-Assisted Research Systems</a></li>
+<li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/trading-market-making.md">Trading and Inventory Risk</a></li>
+<li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/products-portfolio.md">Financial Products and Portfolio Decisions</a></li>
+<li><a href="https://github.com/Mingju-Zhang-CBS/Quant/blob/main/cases/statistical-learning-foundations.md">Statistical learning foundations</a></li>
+    </ul>
+  </details>
+</section>
+
+<section id="about" class="section about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <p>I am an MS in Financial Economics candidate at Columbia Business School. At USC, I studied Applied &amp; Computational Mathematics and Cognitive Science. I set the research direction and evaluate the evidence, with AI assistance for implementation, experiments, testing, and documentation.</p>
+  <p>Top 15 finalist, 2026 Akuna Capital Virtual Quant Trading Challenge.</p>
+</section>
+
+<article id="governed-alpha-factory" class="case-study" aria-labelledby="case-title">
+  <header class="case-header">
+    <a class="back-link" href="#projects"><span aria-hidden="true">←</span> Research projects</a>
+    <p class="eyebrow">Equity research · licensed inputs, public portfolio aggregates</p>
+    <h2 id="case-title">Governed Alpha Factory</h2>
+    <p class="case-intro">Can stricter factor screening improve an out-of-sample portfolio?</p>
+    <div class="text-links case-links">
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory#read-the-recorded-result-first">Corrected results <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/METHODS.md">Methods <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory">Repository <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <section class="case-section case-result" aria-labelledby="case-result-title">
+    <div>
+      <h3 class="case-title-style" id="case-result-title">Validation and holdout ranked the rules differently</h3>
+      <p>Gross profitability was the sole factor to pass all four statistical screens. As a portfolio rule, governed admission ranked first in validation and third in the 48-month frozen holdout. In that holdout, each paired comparison had an absolute <i>t</i>-statistic below 0.8.</p>
+      <p>The 48-month comparison had limited power to distinguish portfolios whose true IRs differ by a few tenths.</p>
+    </div>
+    <div><table class="result-table comparison"><caption>Annualized portfolio information ratio (IR)</caption><colgroup><col class="rule-col"><col><col></colgroup><thead><tr><th scope="col">Admission</th><th scope="col">Validation<span>2016–2020</span></th><th scope="col">Frozen holdout<span>2021–2024</span></th></tr></thead><tbody><tr class="governed"><th scope="row">Governed</th><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 94.5455%"></span></span><span class="number">1.04</span></td><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 43.6364%"></span></span><span class="number">0.48</span></td></tr><tr><th scope="row">Naive</th><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 61.8182%"></span></span><span class="number">0.68</span></td><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 68.1818%"></span></span><span class="number">0.75</span></td></tr><tr><th scope="row">Kitchen sink</th><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 40.9091%"></span></span><span class="number">0.45</span></td><td><span class="bar-track" aria-hidden="true"><span class="bar-mark" style="--bar-width: 72.7273%"></span></span><span class="number">0.80</span></td></tr></tbody></table><p class="table-note">Corrected flat cost · 10 bp half-spread per traded dollar. Bars share a zero baseline and scale.</p></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="case-design-title">
+    <h3 class="case-title-style" id="case-design-title">Research design</h3>
+    <p class="reading-width">The monthly universe ranks eligible U.S. common stocks by market cap and takes the top 3,000. The panel links CRSP, Compustat, and I/B/E/S using dated records and explicit availability rules. Every evaluation of the 13 published factors is recorded in a trial ledger.</p>
+    <ol class="stage-grid">
+      <li><span>2000–2015</span><strong>Research</strong><p>Apply the admission rules and fit candidate weighting methods.</p></li>
+      <li><span>2016–2020</span><strong>Validation</strong><p>Choose the combination method for each set by validation IR.</p></li>
+      <li><span>2021–2024</span><strong>Frozen holdout</strong><p>Evaluate the selection after tagging its weights and version.</p></li>
+      <li><span>2025</span><strong>Second freeze</strong><p>Tag a new protocol before downloading 2025 stock-level inputs.</p></li>
+    </ol>
+    <div class="case-pair">
+      <div>
+        <h4>Admission rules</h4>
+        <p>Governed admission requires all four screens. Naive admission uses a single-test cutoff. Kitchen sink starts with every factor. All three then face the same correlation cap.</p>
+      </div>
+      <div>
+        <h4>Inference and portfolio construction</h4>
+        <p>The screens use Harvey–Liu–Zhu, Benjamini–Yekutieli, Romano–Wolf, and the Deflated Sharpe Ratio. Portfolios rank signals, neutralize by industry, and deduct turnover-based costs.</p>
+      </div>
+    </div>
+    <p class="case-source"><a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/HOLDOUT.md">Freeze protocol <span aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <section class="case-section case-result" aria-labelledby="case-fresh-title">
+    <div>
+      <h3 class="case-title-style" id="case-fresh-title">A separate frozen test in 2025</h3>
+      <p>All three equity portfolios produced negative net IR over the 12 months. The governed portfolio had the least negative point estimate. The pre-registered comparisons remained statistically inconclusive.</p>
+      <p class="case-source"><a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/fresh2025/REPORT_FRESH2025.md">Read the 2025 report <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <div><table class="result-table fresh-table"><caption>Annualized net IR · January–December 2025</caption><thead><tr><th scope="col">Admission</th><th scope="col">IR</th></tr></thead><tbody><tr><th scope="row">Governed</th><td>−1.06</td></tr>
+<tr><th scope="row">Naive</th><td>−1.44</td></tr>
+<tr><th scope="row">Kitchen sink</th><td>−1.45</td></tr></tbody></table><p class="table-note">Corrected flat 10 bp half-spread. <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory#read-the-recorded-result-first">Source values</a>.</p></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="case-cost-title">
+    <h3 class="case-title-style" id="case-cost-title">The transaction-cost correction</h3>
+    <p class="reading-width">Turnover already sums absolute weight changes on both legs. The initial implementation applied two half-spreads to each traded dollar. The corrected estimates apply one half-spread and retain the original frozen portfolio choices. The public report also studies stock-level measured spreads as a separate cost specification.</p>
+    <p class="case-source"><a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/reports/costs/REPORT_COSTS.md">Read the erratum and measured-cost analysis <span aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <section class="case-section" aria-labelledby="case-judgment-title">
+    <h3 class="case-title-style" id="case-judgment-title">Research judgment and the next test</h3>
+    <p class="reading-width">A significance screen answers whether a candidate clears a stated evidence threshold. Portfolio selection also depends on overlap, costs, and the stability of realized returns. The held-out gross-profitability alpha was near zero after adjustment for the Fama–French five factors and momentum. A longer prospective test could keep the admission rules fixed, declare the cost specification in advance, and measure paired portfolio differences.</p>
+  </section>
+
+  <section class="case-section case-reproduction" aria-labelledby="case-run-title">
+    <h3 class="case-title-style" id="case-run-title">Reproduce the workflow</h3>
+    <p class="reading-width">The repository’s synthetic demo exercises the pipeline with generated inputs. Reproducing the licensed study requires the reader’s own WRDS access and the documented extracts.</p>
+    <pre><code>python -m pip install -e ".[test]"
+python -m pytest
+python -m gaf --demo</code></pre>
+    <div class="text-links case-links">
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory#reproduce-the-study">Reproduction instructions <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/actions/workflows/checks.yml">Tests and demo runs <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Mingju-Zhang-CBS/governed-alpha-factory/blob/main/docs/DATA_RIGHTS.md">Data rights <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>Mingju Zhang</span>
+      <nav class="text-links" aria-label="More links">
+        <a href="https://www.linkedin.com/in/mingju-zhang-611b00223/">LinkedIn</a>
+        <a href="https://github.com/Mingju-Zhang-CBS">GitHub</a>
+        <a href="https://github.com/Mingju-Zhang-CBS/Quant">Research directory</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

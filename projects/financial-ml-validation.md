@@ -2,15 +2,7 @@
 
 **Question:** Do apparently useful financial features survive a realistic information clock and honest model selection?
 
-[Code](https://github.com/Mingju-Zhang-CBS/financial-ml-validation) · [Equity methods](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/docs/EQUITY_RESEARCH.md) · [Treasury result](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/reports/real/REPORT.md) · [Tests](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/tree/main/tests)
-
-## Equity: selection, risk adjustment and prediction
-
-The independent extension connects historical month-end selection, eight explicit price/liquidity features, a lagged 252-session factor fit and WLS/weighted Ridge/weighted Lasso. Observation, decision, implementation, return-end and label-availability dates are separate fields. Feature clipping, standardization and inverse-variance weight caps are fitted only in training. Five expanding inner windows select regularization inside each preceding four-year window; ten historical outer years span 2016–2025.
-
-The [executed synthetic fixture](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/reports/equity-fixture/REPORT.md) checks this chain without redistributing licensed records. CRSP inputs, security-level predictions and derived real-data results remain private pending applicable publication rights. The current historical factor vintage does not establish complete point-in-time availability.
-
-Price-shock event windows are explicitly price-defined, rather than earnings or news events. A fixed eight-feature test family retains failed or unevaluable hypotheses. Quintile diagnostics keep raw stock returns, residual outcomes and costed target-weight turnover distinct; they are not funded NAVs or proven alpha.
+[Code](https://github.com/Mingju-Zhang-CBS/financial-ml-validation) · [Equity extension methods](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/docs/EQUITY_RESEARCH.md) · [Treasury result](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/reports/real/REPORT.md) · [Tests](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/tree/main/tests)
 
 ## Treasury: a negative result worth keeping
 
@@ -19,6 +11,14 @@ The separate public-data experiment uses 9,005 H.15 Treasury observations and co
 ![Treasury uncertainty](../assets/financial-ml-validation-real-result.png)
 
 Alternative models and block-length sensitivity remain visible without changing the selection after confirmation. Reference-yield signs are not bond total returns. Current-vintage revisions and missing historical release clocks limit interpretation.
+
+## Equity: selection, risk adjustment and prediction
+
+The independent extension connects historical month-end selection, eight explicit price/liquidity features, a lagged 252-session factor fit and WLS/weighted Ridge/weighted Lasso. Observation, decision, implementation, return-end and label-availability dates are separate fields. Feature clipping, standardization and inverse-variance weight caps are fitted only in training. Five expanding inner windows select regularization inside each preceding four-year window; ten historical outer years span 2016–2025.
+
+The [executed synthetic fixture](https://github.com/Mingju-Zhang-CBS/financial-ml-validation/blob/main/reports/equity-fixture/REPORT.md) checks this chain without redistributing licensed records. CRSP inputs, security-level predictions and derived real-data results remain private pending applicable publication rights. The current historical factor vintage does not establish complete point-in-time availability.
+
+Price-shock event windows are explicitly price-defined, rather than earnings or news events. A fixed eight-feature test family retains failed or unevaluable hypotheses. Quintile diagnostics keep raw stock returns, residual outcomes and costed target-weight turnover distinct; they are not funded NAVs or proven alpha.
 
 ## Skills and contribution
 
