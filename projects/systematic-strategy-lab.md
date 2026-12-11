@@ -1,44 +1,5 @@
 # Systematic Strategy Lab
 
-[Code](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab) · [Walkthrough](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/docs/WALKTHROUGH.md) · [Full real-data report](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/reports/real/REPORT.md) · [Rights](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/DATA_RIGHTS.md)
-
-**Question:** Does momentum improve a funded multi-asset allocation after a fair risk-budget control, publication lags and fees?
-
-## Findings, including failure
-
-In chronological confirmation (2020–2025), momentum returned 30.69% versus 33.97% for static. Its annualized mean paired log-return difference was −0.42 percentage points, with a 20-session block 95% interval [−3.23, +2.33] pp. The 63-session interval also contains zero; all nine predefined cost/delay comparisons were negative. The evidence does not establish an incremental momentum advantage.
-
-The shared risk budget is not exact realized-risk equality, and a comparison with C buy-and-hold has a different exposure. Temporal windows retain continuous holdings, trailing covariance and fixed rules. Historical familiarity and unavailable publication/revision archives prevent a prospective independent OOS claim.
-
-## A decision has four clocks
-
-Use NAV observations through t, allow a full intervening session for publication, freeze percentage targets, and model a request at 11:00 New York time on t+2. The eventual posting NAV is unknown when weights are set. Whole-percent targets, reserve holdings and posting-month transfer counts reflect simplified plan mechanics. Fractional units and ordinary posting are assumptions; this is not an ETF fill model or full participant-account simulator.
-
-## Follow the money
-
-The engine solves after-fee value plus friction equals prior value, charging gross purchases and sales including the reserve leg. A $100,000 G-to-C transfer at a hypothetical 10 bp per leg leaves $99,800.20 invested after a $199.80 fee. Subsequent accumulation-NAV growth is counted once. Daily ledgers reconcile prior value, embedded-income price P&L and fees; target percentages and later realized weights remain distinct.
-
-The executable packet contains 23 tests, five real-data figures, four strategies, all nine stress cases, 22 year slices, ledgers/decisions/orders and source/configuration/output hashes. A separately labeled [synthetic accounting study](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/reports/demo/REPORT.md) retains the raw split/ex-date/payment examples; its simulated ETF labels and performance are not real-data evidence.
-
-## Source and scope
-
-Source: official TSP public numerical fund-NAV facts, captured in October 2026 and truncated at 31 December 2025. Restricted fund eligibility, a special G reserve mandate, the 2024 I Fund benchmark transition, current-vintage revisions and hypothetical transaction friction constrain interpretation. No original course, employer, client or recruiting materials are included. Development and documentation were AI-assisted.
-
-## Investment, data and market-implementation skills
-
-The AI-assisted implementation provides a five-fund public NAV snapshot contract, fixed allocation rules, a shared-risk-budget static control, self-financing unit transfers, chronological evaluation, paired uncertainty and readable research artifacts. It connects opportunity-cost analysis with financial data judgment and valuation/funding questions. Contribution and individual review are distinct from automated execution.
-
-The 5,639 official TSP valuation dates cover 2003–2025. Each strategy has 5,368 evaluation rows, giving 21,472 daily account rows across momentum, static, C buy-and-hold and G reserve controls. Investment income and expenses are embedded in NAV; no separate dividend, operating fee or cash yield is added. The data-rights record documents public numerical facts and the U.S.-government-work basis, without inventing a third-party Creative Commons grant.
-
-![Real fund NAV allocation results](../assets/systematic-strategy-lab-real-result.png)
-
-## Research tracks
-
-[Explore allocation, ETF, regime, commodity and intraday tracks](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab#research-tracks)
-
-<details>
-<summary>Read the extension designs and evidence</summary>
-
 **HMM transfer to breakout:** the [new transfer experiment](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/docs/BREAKOUT_RESEARCH.md)
 keeps the online HMM and funded account engine fixed and replaces momentum
 with a prior-high/low channel. Four controls separate the state gate from
@@ -77,7 +38,7 @@ The eight-product futures extension tests contract identity, delayed information
 delivery-safe rolls, same-quantity near/far positions, separate leg costs, a funded
 cash ledger and explicit model collateral. Predetermined controls retain missing
 references, low capacity, failed exits and insolvency. Public commodity results
-are **synthetic accounting diagnostics**, with their own evidence boundaries.
+are **synthetic accounting diagnostics**, separate from the real TSP study below.
 Licensed WRDS/LSEG source work is private; full historical commodity tradability,
 actual margin reconstruction and carry/basis-momentum performance are not claimed.
 The [exploratory funded runner](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/docs/COMMODITY_RESEARCH.md)
@@ -112,6 +73,38 @@ old reduction. Fixed-state proposal replay and full-account reruns have distinct
 causal interpretations; neither is a fresh unseen OOS claim. The held-inventory
 retirement version and its failures remain reproducible.
 
+[Code](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab) · [Walkthrough](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/docs/WALKTHROUGH.md) · [Full real-data report](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/reports/real/REPORT.md) · [Rights](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/DATA_RIGHTS.md)
+
+**Question:** Does momentum improve a funded multi-asset allocation after a fair risk-budget control, publication lags and fees?
+
+## Investment, data and market-implementation skills
+
+The AI-assisted implementation provides a five-fund public NAV snapshot contract, fixed allocation rules, a shared-risk-budget static control, self-financing unit transfers, chronological evaluation, paired uncertainty and readable research artifacts. It connects opportunity-cost analysis with financial data judgment and valuation/funding questions. Contribution and individual review are distinct from automated execution.
+
+The 5,639 official TSP valuation dates cover 2003–2025. Each strategy has 5,368 evaluation rows, giving 21,472 daily account rows across momentum, static, C buy-and-hold and G reserve controls. Investment income and expenses are embedded in NAV; no separate dividend, operating fee or cash yield is added. The data-rights record documents public numerical facts and the U.S.-government-work basis, without inventing a third-party Creative Commons grant.
+
+![Real fund NAV allocation results](../assets/systematic-strategy-lab-real-result.png)
+
+## Findings, including failure
+
+In chronological confirmation (2020–2025), momentum returned 30.69% versus 33.97% for static. Its annualized mean paired log-return difference was −0.42 percentage points, with a 20-session block 95% interval [−3.23, +2.33] pp. The 63-session interval also contains zero; all nine predefined cost/delay comparisons were negative. The evidence does not establish an incremental momentum advantage.
+
+The shared risk budget is not exact realized-risk equality, and a comparison with C buy-and-hold has a different exposure. Temporal windows retain continuous holdings, trailing covariance and fixed rules. Historical familiarity and unavailable publication/revision archives prevent a prospective independent OOS claim.
+
+## A decision has four clocks
+
+Use NAV observations through t, allow a full intervening session for publication, freeze percentage targets, and model a request at 11:00 New York time on t+2. The eventual posting NAV is unknown when weights are set. Whole-percent targets, reserve holdings and posting-month transfer counts reflect simplified plan mechanics. Fractional units and ordinary posting are assumptions; this is not an ETF fill model or full participant-account simulator.
+
+## Follow the money
+
+The engine solves after-fee value plus friction equals prior value, charging gross purchases and sales including the reserve leg. A $100,000 G-to-C transfer at a hypothetical 10 bp per leg leaves $99,800.20 invested after a $199.80 fee. Subsequent accumulation-NAV growth is counted once. Daily ledgers reconcile prior value, embedded-income price P&L and fees; target percentages and later realized weights remain distinct.
+
+The executable packet contains 23 tests, five real-data figures, four strategies, all nine stress cases, 22 year slices, ledgers/decisions/orders and source/configuration/output hashes. A separately labeled [synthetic accounting study](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/reports/demo/REPORT.md) retains the raw split/ex-date/payment examples; its simulated ETF labels and performance are not real-data evidence.
+
+## Source and scope
+
+Source: official TSP public numerical fund-NAV facts, captured in October 2026 and truncated at 31 December 2025. Restricted fund eligibility, a special G reserve mandate, the 2024 I Fund benchmark transition, current-vintage revisions and hypothetical transaction friction constrain interpretation. No original course, employer, client or recruiting materials are included. Development and documentation were AI-assisted.
+
 ## Post-admission resilience
 
 The [fixed-cohort stress study](https://github.com/Mingju-Zhang-CBS/systematic-strategy-lab/blob/main/docs/COMMODITY_STRESS.md)
@@ -144,7 +137,3 @@ risk cannot block paired reductions. Its invented comparison preserves the old
 43/29 completed/stopped split and reports 72 completed protected paths, with
 risk intensity and forgone admissions. These constructed outcomes do not prove
 real-market survival or an alpha premium; licensed results remain private.
-
-</details>
-
-[Research directory](../README.md)
